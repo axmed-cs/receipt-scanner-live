@@ -1,0 +1,306 @@
+[
+  {
+    "id": "1a5db74b-1456-47cf-905f-299d22f13d08",
+    "filename": "Screen Shot 2026-05-01 at 2.26.58 PM.png",
+    "store": "Supermarket",
+    "date": "",
+    "total": 52.79,
+    "items": [
+      {
+        "name": "Large Eggs",
+        "price": 6.17,
+        "category": "groceries"
+      },
+      {
+        "name": "Milk",
+        "price": 1.8,
+        "category": "groceries"
+      },
+      {
+        "name": "Cottage Cheese",
+        "price": 1.64,
+        "category": "groceries"
+      },
+      {
+        "name": "Natural Yogurt",
+        "price": 1.2,
+        "category": "groceries"
+      },
+      {
+        "name": "Cherry Tomatoes 11b",
+        "price": 3.82,
+        "category": "groceries"
+      },
+      {
+        "name": "Bananas 11b",
+        "price": 0.68,
+        "category": "groceries"
+      },
+      {
+        "name": "Aubergine",
+        "price": 2.15,
+        "category": "groceries"
+      },
+      {
+        "name": "Cheese Crackers",
+        "price": 2.44,
+        "category": "snacks"
+      },
+      {
+        "name": "Chocolate Cookies",
+        "price": 2.29,
+        "category": "snacks"
+      },
+      {
+        "name": "Canned Tuna 12pk",
+        "price": 11.98,
+        "category": "groceries"
+      },
+      {
+        "name": "Chicken Breast",
+        "price": 6.79,
+        "category": "meat"
+      },
+      {
+        "name": "Toilet Paper",
+        "price": 8.84,
+        "category": "household"
+      },
+      {
+        "name": "Baby Wipes",
+        "price": 2.99,
+        "category": "household"
+      }
+    ],
+    "status": "corrected",
+    "createdAt": "2026-05-02T00:31:56.873Z"
+  },
+  {
+    "id": "e012e4da-93f0-465b-a236-920a342c63cc",
+    "filename": "Screen Shot 2026-05-01 at 2.26.58 PM.png",
+    "store": "Supermarket #123",
+    "date": "",
+    "total": 52.79,
+    "items": [
+      {
+        "name": "Large Eggs",
+        "price": 6.17,
+        "category": "groceries"
+      },
+      {
+        "name": "Milk",
+        "price": 1.8,
+        "category": "groceries"
+      },
+      {
+        "name": "Cottage Cheese",
+        "price": 1.64,
+        "category": "groceries"
+      },
+      {
+        "name": "Natural Yogurt",
+        "price": 1.2,
+        "category": "groceries"
+      },
+      {
+        "name": "Cherry Tomatoes 11b",
+        "price": 3.82,
+        "category": "groceries"
+      },
+      {
+        "name": "Bananas 11b",
+        "price": 0.68,
+        "category": "groceries"
+      },
+      {
+        "name": "Aubergine",
+        "price": 2.15,
+        "category": "groceries"
+      },
+      {
+        "name": "Cheese Crackers",
+        "price": 2.44,
+        "category": "snacks"
+      },
+      {
+        "name": "Chocolate Cookies",
+        "price": 2.29,
+        "category": "snacks"
+      },
+      {
+        "name": "Canned Tuna 12pk",
+        "price": 11.98,
+        "category": "groceries"
+      },
+      {
+        "name": "Chicken Breast",
+        "price": 6.79,
+        "category": "meat"
+      },
+      {
+        "name": "Toilet Paper",
+        "price": 8.84,
+        "category": "household"
+      },
+      {
+        "name": "Baby Wipes",
+        "price": 2.99,
+        "category": "household"
+      }
+    ],
+    "status": "corrected",
+    "createdAt": "2026-05-02T00:32:50.761Z"
+  },
+  {
+    "id": "642ddf33-cd59-4d1c-a5bd-51605fb496cc",
+    "filename": "Screen Shot 2026-05-01 at 12.27.23 PM.png",
+    "store": "The Shop",
+    "date": "",
+    "total": 25.97,
+    "items": [
+      {
+        "name": "Large Eggs",
+        "price": 0.99,
+        "category": "groceries"
+      },
+      {
+        "name": "Milk",
+        "price": 1.15,
+        "category": "groceries"
+      },
+      {
+        "name": "Cottage Cheese",
+        "price": 0.59,
+        "category": "groceries"
+      },
+      {
+        "name": "Natural Yogurt",
+        "price": 0.7,
+        "category": "groceries"
+      },
+      {
+        "name": "Cherry Tomatoes 11b",
+        "price": 1.29,
+        "category": "groceries"
+      },
+      {
+        "name": "Bananas 11b",
+        "price": 0.77,
+        "category": "groceries"
+      },
+      {
+        "name": "Aubergine",
+        "price": 1.5,
+        "category": "groceries"
+      },
+      {
+        "name": "Cheese Crackers",
+        "price": 2.19,
+        "category": "snacks"
+      },
+      {
+        "name": "Chocolate Cookies",
+        "price": 2.19,
+        "category": "snacks"
+      },
+      {
+        "name": "Canned Tuna 12pk",
+        "price": 5.95,
+        "category": "groceries"
+      },
+      {
+        "name": "Chicken Breast",
+        "price": 2.46,
+        "category": "meat"
+      },
+      {
+        "name": "Toilet Paper",
+        "price": 4.98,
+        "category": "household"
+      },
+      {
+        "name": "Baby Wipes",
+        "price": 1.59,
+        "category": "household"
+      }
+    ],
+    "status": "corrected",
+    "createdAt": "2026-05-02T00:32:58.317Z"
+  },
+  {
+    "id": "22f987e7-eb3a-45cd-a2f9-6f49569ebc81",
+    "filename": "Screen Shot 2026-05-01 at 2.26.58 PM.png",
+    "store": "Supermarket #123",
+    "date": "",
+    "total": 52.79,
+    "items": [
+      {
+        "name": "Large Eggs",
+        "price": 6.17,
+        "category": "groceries"
+      },
+      {
+        "name": "Milk",
+        "price": 1.8,
+        "category": "groceries"
+      },
+      {
+        "name": "Cottage Cheese",
+        "price": 1.64,
+        "category": "groceries"
+      },
+      {
+        "name": "Natural Yogurt",
+        "price": 1.2,
+        "category": "groceries"
+      },
+      {
+        "name": "Cherry Tomatoes 11b",
+        "price": 3.82,
+        "category": "groceries"
+      },
+      {
+        "name": "Bananas 11b",
+        "price": 0.68,
+        "category": "groceries"
+      },
+      {
+        "name": "Aubergine",
+        "price": 2.15,
+        "category": "groceries"
+      },
+      {
+        "name": "Cheese Crackers",
+        "price": 2.44,
+        "category": "snacks"
+      },
+      {
+        "name": "Chocolate Cookies",
+        "price": 2.29,
+        "category": "snacks"
+      },
+      {
+        "name": "Canned Tuna 12pk",
+        "price": 11.98,
+        "category": "groceries"
+      },
+      {
+        "name": "Chicken Breast",
+        "price": 6.79,
+        "category": "meat"
+      },
+      {
+        "name": "Toilet Paper",
+        "price": 8.84,
+        "category": "household"
+      },
+      {
+        "name": "Baby Wipes",
+        "price": 2.99,
+        "category": "household"
+      }
+    ],
+    "status": "corrected",
+    "createdAt": "2026-05-31T00:20:40.263Z"
+  }
+]
