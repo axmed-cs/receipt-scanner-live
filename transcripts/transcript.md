@@ -1,14 +1,14 @@
 ## transcript 1
 ```bash
-  Fake API extraction handling before actual implementation
+  Adding supabase logic in api/extract 
 ```
 
 ## transcript 2
 ```bash
-  using a .env.local for storing variables for local development
+  Blocking off receipt scanner page unless user is logged in
 ```
 
-## transcript 3 
+## transcript 3
 ```bash
-  TritonAI API debugging - then I chose to switch to OpenAI API
+  Keeping file paths the same with additions so receipt scanner stays as '/' path and login becomes '/login'
 ```
