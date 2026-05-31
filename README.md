@@ -13,7 +13,7 @@ npm install
 npm run dev
 ```
 ## demo video
-- 
+- https://youtu.be/RUvf2poJdFM 
 
 ## AI transcript folder
 - transcripts/
