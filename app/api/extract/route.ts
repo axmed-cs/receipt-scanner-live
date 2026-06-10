@@ -156,6 +156,7 @@ ${JSON.stringify(rules, null, 2)}
         name: item.name || "",
         quantity: item.quantity || null,
         price: Number(item.price || 0),
+        category: item.category || "uncategorized",
       }));
 
       const { error: itemsError } = await supabase
@@ -168,8 +169,9 @@ ${JSON.stringify(rules, null, 2)}
     }
 
     return NextResponse.json({
-      ...extracted,
+      id: savedReceipt.id,
       savedReceiptId: savedReceipt.id,
+      ...extracted,
     });
   } catch (error) {
     console.error("Extraction error:", error);

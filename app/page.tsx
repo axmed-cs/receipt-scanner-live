@@ -2,6 +2,7 @@
 
 import { supabase } from "@/lib/supabaseClient";
 import { useEffect, useState } from "react";
+import router from "next/router";
 
 type Item = {
   name: string;
@@ -11,6 +12,7 @@ type Item = {
 
 type Receipt = {
   id?: string;
+  savedReceiptId?: string;
   filename: string;
   store: string;
   date: string;
@@ -62,17 +64,17 @@ export default function Home() {
       return;
     }
   
-    const { data, error } = await supabase
+    const { data: receiptsData, error: receiptsError } = await supabase
       .from("receipts")
       .select("*")
       .order("created_at", { ascending: false });
   
-    if (error) {
-      console.error("Failed to load receipts:", error);
+    if (receiptsError) {
+      console.error("Failed to load receipts:", receiptsError);
       return;
     }
   
-    const mappedReceipts = (data || []).map((r: any) => ({
+    const mappedReceipts = (receiptsData || []).map((r: any) => ({
       id: r.id,
       filename: "",
       store: r.merchant || "",
@@ -89,9 +91,35 @@ export default function Home() {
       0
     );
   
+    const receiptIds = mappedReceipts.map((receipt: Receipt) => receipt.id);
+  
+    let categoryTotals: Record<string, number> = {};
+  
+    if (receiptIds.length > 0) {
+      const { data: itemsData, error: itemsError } = await supabase
+        .from("receipt_items")
+        .select("receipt_id, name, price, category")
+        .in("receipt_id", receiptIds);
+  
+      if (itemsError) {
+        console.error("Failed to load receipt items:", itemsError);
+      } else {
+        categoryTotals = (itemsData || []).reduce(
+          (totals: Record<string, number>, item: any) => {
+            const category = item.category || "uncategorized";
+            const price = Number(item.price || 0);
+  
+            totals[category] = (totals[category] || 0) + price;
+            return totals;
+          },
+          {}
+        );
+      }
+    }
+  
     setSummary({
       grandTotal,
-      categoryTotals: {},
+      categoryTotals,
     });
   }
 
@@ -131,15 +159,63 @@ export default function Home() {
   }
 
   async function saveReceipt() {
-    if (!receipt) return;
-
-    await fetch("/api/save", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify(receipt),
-    });
+    if (!receipt?.id) {
+      alert("Missing receipt id");
+      return;
+    }
+  
+    const receiptId = receipt.id;
+    
+    const correctedTotal = receipt.items.reduce(
+      (sum, item) => sum + Number(item.price || 0),
+      0
+    );
+    
+    const { error: receiptError } = await supabase
+      .from("receipts")
+      .update({
+        merchant: receipt.store,
+        purchase_date: receipt.date,
+        total: correctedTotal,
+      })
+      .eq("id", receiptId);
+    
+    if (receiptError) {
+      console.error("Failed to update receipt:", receiptError);
+      alert("Failed to update receipt summary.");
+      return;
+    }
+      
+    const { error: deleteError } = await supabase
+      .from("receipt_items")
+      .delete()
+      .eq("receipt_id", receiptId);
+  
+    if (deleteError) {
+      console.error(deleteError);
+      alert("Failed to delete old items");
+      return;
+    }
+  
+    const itemRows = receipt.items.map((item) => ({
+      receipt_id: receiptId,
+      name: item.name,
+      price: Number(item.price || 0),
+      quantity: null,
+      category: item.category || "uncategorized",
+    }));
+  
+    const { error: insertError } = await supabase
+      .from("receipt_items")
+      .insert(itemRows);
+  
+    if (insertError) {
+      console.error(insertError);
+      alert("Failed to insert new items");
+      return;
+    }
+  
+    alert("Saved corrected items");
 
     setReceipt(null);
     setFile(null);
@@ -158,6 +234,28 @@ export default function Home() {
     setReceipt({ ...receipt, items });
   }
 
+  function deleteItem(index: number) {
+    if (!receipt) return;
+  
+    const items = receipt.items.filter((_, i) => i !== index);
+    setReceipt({ ...receipt, items });
+  }
+
+  function addItem() {
+    if (!receipt) return;
+  
+    const newItem: Item = {
+      name: "",
+      price: 0,
+      category: "uncategorized",
+    };
+  
+    setReceipt({
+      ...receipt,
+      items: [...receipt.items, newItem],
+    });
+  }
+
   return (
     <main className="max-w-5xl mx-auto p-8 space-y-8">
       <section className="space-y-3">
@@ -165,6 +263,14 @@ export default function Home() {
         <p className="text-gray-600">
           Upload a receipt, extract structured data, correct it, and save it for future summaries.
         </p>
+        <button
+          className="border px-4 py-2 rounded"
+        >
+          <a href="/dashboard">
+          Dashboard
+          </a>      
+        </button>          
+        <br />        
         <button
           onClick={handleLogout}
           className="border px-4 py-2 rounded"
@@ -174,7 +280,7 @@ export default function Home() {
         <br />
         <a href="/batch" className="text-blue-600 underline">
           Go to batch upload
-        </a>
+        </a>      
       </section>
 
       <section className="border rounded-xl p-4 space-y-4">
@@ -228,7 +334,7 @@ export default function Home() {
           <div className="space-y-3">
             <h3 className="font-semibold">Items</h3>
             {(receipt.items || []).map((item, index) => (
-              <div key={index} className="grid grid-cols-3 gap-2">
+              <div key={index} className="grid grid-cols-4 gap-2">
                 <input
                   className="border p-2"
                   value={item.name}
@@ -245,8 +351,23 @@ export default function Home() {
                   value={item.category}
                   onChange={(e) => updateItem(index, "category", e.target.value)}
                 />
+                <button
+                  type="button"
+                  onClick={() => deleteItem(index)}
+                  className="bg-red-600 text-white px-3 py-2 rounded"
+                >
+                  Delete
+                </button>
+
               </div>
             ))}
+            <button
+              type="button"
+              onClick={addItem}
+              className="border px-4 py-2 rounded"
+            >
+              Add Item
+            </button>
           </div>
 
           <button onClick={saveReceipt} className="bg-green-700 text-white px-4 py-2 rounded">

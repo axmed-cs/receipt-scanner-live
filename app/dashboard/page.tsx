@@ -84,7 +84,7 @@ export default function DashboardPage() {
                 {receipt.merchant || "Unknown merchant"}
               </h2>
               <p>Date: {receipt.purchase_date || "Unknown"}</p>
-              <p>Total: ${receipt.total ?? "Unknown"}</p>
+              <p>Total: ${(receipt.total || 0).toFixed(2)}</p>
             </div>
           ))}
         </div>
