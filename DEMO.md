@@ -24,7 +24,7 @@ npm run build
 # How to use the Receipt scanner app
 ```bash
 # First go to the URL
-https://receipt-scanner-live-7r1z3sli0.vercel.app/login
+https://receipt-scanner-live-izaqeaet1.vercel.app/login
 
 # Sign up using a preferred email and password of your choice
 email...

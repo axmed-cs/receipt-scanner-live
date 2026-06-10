@@ -2,7 +2,7 @@
 - This project is a user facing web app that takes in receipts and uses AI to extract the information from it. It allows for users to login in and upload receipts.
 
 ## URL
-- https://receipt-scanner-live-7r1z3sli0.vercel.app/login
+- https://receipt-scanner-live-izaqeaet1.vercel.app/login
 
 ## Setup
 ```bash
@@ -15,8 +15,8 @@ npm install
 # run the program
 npm run dev
 ```
-## demo video
-- https://youtu.be/RUvf2poJdFM 
+## Final Demo Video
+- https://youtu.be/wNm3xrgH4FU
 
 ## AI transcript folder
 - transcripts/
