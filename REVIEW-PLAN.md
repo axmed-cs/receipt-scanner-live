@@ -1,0 +1,8 @@
+- Fix the 404 / signup errors blocking both local and Vercel paths
+  - Fixed the signup errors blocking both local and vercel paths. I changed the permissions for vercel itself because it added a protection layer which didn't allow user to access the site without sending a request (confirmation). I changed it to be a public url.
+- Justify or expand `data/rules.json` (13 strings is too small to be useful)
+  - I expanded the `data/rules.json` file and added multiple string to it. The AI itself does the extraction but the file shows itself as a written category list beforehand. The user has the ability to modify the categories in which the AI will remember for future receipt extractions.
+- Add delete and manual-add for extracted receipt items
+  - I added a delete and manual-add for the receipts. The delete and add also reflect changes to the total cost spent both in the UI as well as the database.
+- Add a spending-by-category breakdown
+  - I added a spending-by-category breakdown which listed all the categories so far recorded in the receipts from the user. This category breakdown also included the total cost-per-category.
